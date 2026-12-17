@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#132423">
+<title>유나기역 • 夕凪 | 17:45</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+<symbol id="play" viewBox="0 0 24 24"><path d="m7 4 12 8-12 8Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6M19 6q6 6 0 12"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m-5 0 5-5"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="compare" viewBox="0 0 24 24"><path d="M9 5H4v14h5M15 5h5v14h-5M12 2v20"/><path d="M15 8h2v8h-2z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.25 9.3c0-3.5 5.5-3.5 5.5 0 0 2.7-2.75 2.4-2.75 4.4m0 3.1v.1"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+<symbol id="fold" viewBox="0 0 24 24"><path d="m4 4 16 16M10 5.5a12 12 0 0 1 12 6.5 13 13 0 0 1-3.6 4.1M6 7a13 13 0 0 0-4 5q5.7 9.3 14.2 5.4M10 10a3 3 0 0 0 4 4"/></symbol>
+<symbol id="focus" viewBox="0 0 24 24"><path d="M4 7h4l2-3h4l2 3h4q1 0 1 1v10q0 1-1 1H4q-1 0-1-1V8q0-1 1-1Z"/><circle cx="12" cy="12.5" r="3.8"/></symbol>
+<symbol id="mark" viewBox="0 0 44 44">
+<circle cx="22" cy="16" r="9" stroke="none" fill="#ffac71"/>
+<path d="m5 24 9-3 9 3 8-3 8 3M5 30l9-3 9 3 8-3 8 3M5 36l9-3 9 3 8-3 8 3" stroke-width="2.5"/>
+</symbol>
+</defs></svg>
+<canvas id="frame" tabindex="0" aria-label="유나기역의 실시간 3D 장면, 드래그해 둘러보고 WASD로 걷기"></canvas>
+<canvas id="before" aria-hidden="true" hidden></canvas>
+<div id="hud" hidden>
+  <header>
+    <div class="identity">
+      <svg class="mark"><use href="#mark"/></svg>
+      <div><strong>유나기역</strong><span>YŪNAGI</span></div>
+      <time>17:45</time>
+    </div>
+    <div class="actions bar">
+      <button aria-label="소리 켜기" id="sound" title="소리 켜기 (M)" aria-pressed="false"><svg><use href="#mute"/></svg></button>
+      <button aria-label="조작 안내" id="info" title="조작 안내 (?)"><svg><use href="#help"/></svg></button>
+      <button aria-label="화면 가리기" id="hide" title="조작부 숨기기 (H)"><svg><use href="#fold"/></svg></button>
+      <button aria-label="전체 화면" id="expand" title="전체 화면 (F)"><svg><use href="#full"/></svg></button>
+    </div>
+  </header>
+  <div id="joystick" aria-label="이동"><i></i></div>
+  <footer>
+    <div class="bar sceneSelect">
+      <button id="prev" aria-label="이전 시점" title="이전 시점"><svg><use href="#back"/></svg></button>
+      <button id="vantage" aria-expanded="false" aria-haspopup="true" title="시점 선택"><svg><use href="#focus"/></svg><span>역명판</span></button>
+      <button id="nextView" aria-label="다음 시점" title="다음 시점"><svg><use href="#next"/></svg></button>
+      <div id="places" class="panel" hidden></div>
+    </div>
+    <div class="bar transport">
+      <button id="walk" aria-pressed="false"><svg><use href="#play"/></svg><span>자동 산책</span></button>
+      <button id="contrast"><svg><use href="#compare"/></svg>제작 비교</button>
+    </div>
+  </footer>
+  <div id="tourTrack" hidden><i></i></div>
+  <section id="learn" hidden aria-label="기법별 전후 비교">
+    <span id="leftLabel" class="caption"></span>
+    <span id="rightLabel" class="caption">완성본</span>
+    <div id="divider" role="slider" aria-label="비교 경계선" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0"><b><svg><use href="#back"/></svg><svg><use href="#next"/></svg></b></div>
+    <div id="lesson" class="panel">
+      <div id="tabs" role="group" aria-label="비교할 요소"></div>
+      <div id="explanation" aria-live="polite"><strong></strong><p></p></div>
+      <button id="dismiss" class="close" title="비교 종료" aria-label="비교 종료"><svg><use href="#x"/></svg></button>
+    </div>
+  </section>
+</div>
+<button id="restore" hidden aria-label="조작부 표시" title="조작부 표시 (H)"><svg><use href="#mark"/></svg></button>
+<dialog id="guide" class="panel">
+  <button class="close" id="closeInfo" aria-label="닫기"><svg><use href="#x"/></svg></button>
+  <div class="route">N 07  &nbsp; / &nbsp;  夕凪</div><h1>승강장 둘러보기</h1>
+  <p>가상의 유나기역에서 해 질 무렵의 조명을 관찰해 보세요. 제작 비교를 열면 현재 시점과 열차가 고정됩니다.</p>
+  <dl>
+    <dt>걷기 · 빠르게</dt><dd>W A S D · Shift</dd>
+    <dt>시선 · 확대</dt><dd>드래그 · 휠</dd>
+    <dt>숙이기</dt><dd>C 누르기</dd>
+    <dt>시점 선택 · 처음 위치</dt><dd>1 – 7 · R</dd>
+    <dt>자동 산책 · 제작 비교</dt><dd>Space · B</dd>
+    <dt>소리 · 화면 정리</dt><dd>M · H</dd>
+    <dt>전체 화면 · 닫기</dt><dd>F · Esc</dd>
+  </dl>
+  <p class="fine">터치 기기는 왼쪽 조이스틱으로 걷고, 빈 화면을 쓸어 시선을 돌립니다. 2번은 자판기, 4번은 통과 열차, 7번은 바닥 시점입니다.</p>
+  <button id="goBack">돌아가기</button>
+</dialog>
+<aside id="loader">
+  <svg class="mark"><use href="#mark"/></svg><h1>夕 凪</h1><p>유나기역에 빛을 채우고 있습니다</p><div class="progress"><i></i></div>
+</aside>
+<!-- /*LIBRARY*/ -->
+<script>/*APP*/</script>
+</body>
+</html>

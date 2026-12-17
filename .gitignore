@@ -1,0 +1,10 @@
+node_modules/
+.work/
+*.blend[0-9]
+*.log
+__pycache__/
+outputs/
+.DS_Store
+Thumbs.db
+.env
+.env.*

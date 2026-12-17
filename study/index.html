@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f7f2">
+<title>유나기역 17:45 | 승강장의 빛을 만든 방법</title>
+<link rel="stylesheet" href="study.css">
+<script defer src="data.js"></script>
+<script defer src="study.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+  <symbol id="sun" viewBox="0 0 40 40"><circle cx="20" cy="14" r="9" fill="#df783f"/><path d="M3 23 12 20 21 23 29 20 37 23M3 29 12 26 21 29 29 26 37 29M3 35 12 32 21 35 29 32 37 35" fill="none" stroke="currentColor" stroke-width="2.5"/></symbol>
+  <symbol id="up" viewBox="0 0 20 20"><path d="M4 16 16 4M4 4h12v12" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="down" viewBox="0 0 20 20"><path d="M10 2v15m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="diamond" viewBox="0 0 24 24"><path d="m12 1 10 5.6v10.8L12 23 2 17.4V6.6L12 1Zm0 11 9.6-5.3M12 12 2.4 6.7M12 12v11" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+</svg>
+<header class="bar" id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top"><svg><use href="#sun"/></svg><span>유나기역</span><i></i><small>3D 제작 노트</small></a>
+    <nav aria-label="주요 내용"><a href="#compare">비교 실험</a><a href="#observations">영상 분석</a><a href="#lighting">빛의 원리</a><a href="#practice">따라 만들기</a></nav>
+    <a class="open" href="../index.html">3D로 걷기 <svg><use href="#up"/></svg></a>
+  </div>
+</header>
+<main>
+<section class="wrap intro" aria-labelledby="headline">
+  <div class="introText">
+    <div class="kicker"><i></i> YŪNAGI &nbsp; / &nbsp; 17:45 </div>
+    <h1 id="headline">승강장에 깊이를 <br>만드는 빛</h1>
+    <p>낮은 햇빛이 바닥에 긴 사선을 만들고, 지붕 밑에는 바닥에서 반사된 빛이 남습니다. 먼 건물의 명암을 줄이면 두 공간이 더 뚜렷하게 갈립니다.</p>
+    <p class="source">영상 속 <a href="https://www.youtube.com/watch?v=_w4PW9giV_U&amp;t=27s" target="_blank" rel="noopener">고엔지역 장면</a>과 제작자의 <a href="https://github.com/norio/tokyo-platform/blob/7616dbe768b974862e32bafe83554400d68a728b/README.md#L40-L56" target="_blank" rel="noopener">공개 코드</a>를 살펴보고, 가상의 유나기역을 만들어 검증했습니다.</p>
+    <div class="actions"><a class="cta" href="#compare">전후 비교하기 <svg><use href="#down"/></svg></a><a class="plain" href="https://github.com/onlywant-ai/yunagi-station/releases/download/v1.0.0/Yunagi.blend" download>Blender 파일 <svg><use href="#down"/></svg></a></div>
+  </div>
+  <figure class="cover">
+    <div class="movie">
+      <video id="tour" preload="none" playsinline controls poster="img/hero.jpg" width="1920" height="1080" aria-label="해 질 무렵의 유나기역 30초 산책 영상. 대사 없이 합성한 역 멜로디와 열차 소리가 들립니다.">
+        <source src="media/walk.mp4" type="video/mp4">
+        <a href="https://github.com/onlywant-ai/yunagi-station/releases/download/v1.0.0/Yunagi.mp4">영상 파일 열기</a>
+      </video>
+      <button id="start" aria-label="30초 산책 재생" hidden><svg viewBox="0 0 30 30"><path d="m9 5 16 10-16 10Z" fill="currentColor"/></svg></button>
+    </div>
+    <figcaption><b>유나기역 산책</b><span>00:30 &nbsp;·&nbsp; 1080p &nbsp;·&nbsp; 60 fps &nbsp;·&nbsp; 합성 음향</span><a href="https://github.com/onlywant-ai/yunagi-station/releases/download/v1.0.0/Yunagi.mp4">MP4 열기 <svg><use href="#up"/></svg></a></figcaption>
+  </figure>
+</section>
+<section id="compare" aria-labelledby="compareTitle">
+  <div class="wrap">
+    <div class="sectionHead"><div><div class="number">01 &nbsp; / &nbsp; 비교 실험</div><h2 id="compareTitle">어디에서 차이가 날까?</h2></div><p>항목을 선택하고 사진 위의 경계선을 밀어 보세요. <br>같은 카메라에서 두 조건을 비교할 수 있습니다.</p></div>
+    <div id="topics" role="group" aria-label="비교 항목"></div>
+    <div class="experiment">
+      <div class="frame" id="frame">
+        <img id="finished" src="img/hero.jpg" alt="완성된 유나기역" width="1920" height="1080">
+        <img id="variant" src="img/shade.jpg" alt="직사광 그림자를 뺀 유나기역" width="1920" height="1080">
+        <div id="region" aria-hidden="true" hidden></div>
+        <span class="label left" id="left">그림자 끔</span><span class="label right" id="right">완성본</span>
+        <div class="seam" aria-hidden="true"><div><svg viewBox="0 0 34 34"><path d="m12 11-6 6 6 6m10-12 6 6-6 6" stroke="currentColor" stroke-width="2" fill="none"/></svg></div></div>
+        <input aria-label="왼쪽 비교 이미지의 표시 비율" type="range" id="wipe" min="0" max="100" step="0.1" value="47">
+      </div>
+      <aside class="reading" aria-live="polite">
+        <div><div class="small" id="viewName"></div><h3 id="finding"></h3><p id="reason"></p></div>
+        <div class="stat"><div class="small" id="where"></div><b id="numbers"></b><p id="meaning"></p><button id="mark" aria-pressed="false">측정 영역 표시</button></div>
+        <div><p class="limit" id="caution"></p><a id="try" href="../index.html">같은 시점에서 비교하기</a></div>
+      </aside>
+    </div>
+    <details class="method"><summary>밝기와 변화량을 측정한 방법</summary>
+      <p>실습용 웹 장면을 1,920 × 1,080으로 렌더링하고 JPEG 압축 전에 RGB 값을 읽었습니다. 비교하는 두 화면은 열차 실험을 제외하고 시점과 시각이 같습니다. 밝기는 8비트 화면값에 <code>Y′ = 0.2126R + 0.7152G + 0.0722B</code>를 적용한 값입니다. 명암 폭은 반올림한 Y′의 상위 10% 경계에서 하위 10% 경계를 뺀 값입니다. 반사율이나 조도 단위가 아닙니다.</p>
+      <p>평균 색차는 픽셀마다 R·G·B 절댓값 차이를 평균해 구했습니다. 변화 비율은 이 값이 10 이상인 픽셀의 비율입니다. 영역은 화면에서 관찰할 대상을 기준으로 골랐습니다. 같은 조건을 다시 그린 전경의 평균 색차는 소수 두 자리에서 0.00이었습니다. 다른 장면의 품질을 평가하는 점수로 쓸 수는 없습니다. <a href="measurements.json">좌표와 측정 원본</a> · <a href="../tools/capture.mjs">측정 코드</a></p>
+    </details>
+  </div>
+</section>
+<section class="wrap observations" id="observations" aria-labelledby="obTitle">
+  <div class="sectionHead"><div><div class="number">02 &nbsp; / &nbsp; 영상 분석</div><h2 id="obTitle">고엔지역에서 찾은 네 가지 단서</h2></div>
+    <p><a href="https://www.youtube.com/watch?v=_w4PW9giV_U" target="_blank" rel="noopener">Todaycoding 원본 영상</a>의 시간 표시를 누르면 해당 구간이 열립니다. 아래 사진은 같은 원리를 시험한 유나기역입니다.</p>
+  </div>
+  <div class="observed">
+    <article>
+      <a class="thumb" href="https://www.youtube.com/watch?v=_w4PW9giV_U&amp;t=28s" target="_blank" rel="noopener"><img src="img/gate.jpg" width="1920" height="1080" alt="유나기역 승강장 끝을 향하는 점자블록과 지붕" loading="lazy"><span>00:28 <svg><use href="#up"/></svg></span></a>
+      <h3>평행선이 시선을 모은다</h3>
+      <p>지붕 끝, 점자블록, 승강장 문이 한 점으로 좁아집니다. 자판기와 기둥이 겹쳐 보이면서 통로의 폭과 길이를 함께 짐작하게 됩니다.</p>
+      <a href="https://github.com/norio/tokyo-platform/blob/7616dbe768b974862e32bafe83554400d68a728b/src/walk.ts#L25-L38">원작의 눈높이 1.564 m <svg><use href="#up"/></svg></a>
+    </article>
+    <article>
+      <a class="thumb" href="https://www.youtube.com/watch?v=_w4PW9giV_U&amp;t=32s" target="_blank" rel="noopener"><img src="img/train.jpg" width="1920" height="1080" alt="유나기역 오른편을 지나는 열차와 앞쪽 승강장 문" loading="lazy"><span>00:32 <svg><use href="#up"/></svg></span></a>
+      <h3>열차가 풍경과 빛을 가린다</h3>
+      <p>우산이 걸린 기둥 옆으로 차창이 지나갑니다. 공개 버전은 차체 위치로 햇빛이 막히는 곳을 계산합니다. 실습 영상에서는 9초와 17초의 바닥을 비교해 보세요.</p>
+      <a href="https://github.com/norio/tokyo-platform/blob/7616dbe768b974862e32bafe83554400d68a728b/README.md#L51-L54">원작의 열차와 차광 처리 <svg><use href="#up"/></svg></a>
+    </article>
+    <article>
+      <a class="thumb" href="https://www.youtube.com/watch?v=_w4PW9giV_U&amp;t=58s" target="_blank" rel="noopener"><img src="img/paving.jpg" width="1920" height="1080" alt="낮은 볕을 가로지르는 유나기역 난간 그림자와 돌기" loading="lazy"><span>00:58 <svg><use href="#up"/></svg></span></a>
+      <h3>아주 작은 높이도 빛에 드러난다</h3>
+      <p>난간의 가는 그림자가 노란 띠 위로 이어집니다. 원작의 돌기 높이는 5.5 mm입니다. 30 cm 간격의 판마다 원통 25개를 배치해 시선과 빛에 따라 옆면이 보입니다.</p>
+      <a href="https://github.com/norio/tokyo-platform/blob/7616dbe768b974862e32bafe83554400d68a728b/src/deck.ts#L12-L49">원작의 점자블록 배치 <svg><use href="#up"/></svg></a>
+    </article>
+    <article>
+      <a class="thumb" href="https://www.youtube.com/watch?v=_w4PW9giV_U&amp;t=62s" target="_blank" rel="noopener"><img src="img/vending.jpg" width="1920" height="1080" alt="유나기역의 자판기와 캔, 음료 라벨, 가격표" loading="lazy"><span>01:02 <svg><use href="#up"/></svg></span></a>
+      <h3>가까이 가도 읽히는 생활 물건</h3>
+      <p>캔과 병의 비례, 세 줄의 진열대, 온도 표시와 가격 버튼은 익숙한 크기 기준입니다. 옆으로 걸을 때 앞쪽 테두리가 뒤의 음료를 가리도록 따로 만듭니다.</p>
+      <a href="https://github.com/norio/tokyo-platform/blob/7616dbe768b974862e32bafe83554400d68a728b/src/stationDrinks.ts#L139-L225">원작의 음료 모델링 <svg><use href="#up"/></svg></a>
+    </article>
+  </div>
+  <div class="evidence"><strong>어디까지 확인했나</strong><div>
+    <p>제작자의 <a href="https://github.com/norio/tokyo-platform/blob/7616dbe768b974862e32bafe83554400d68a728b/README.md#L91-L108">참고 자료와 소재 목록</a>에는 실제 역의 사진, 하늘의 밝기 정보를 담은 HDR 이미지, 촬영한 표면 재질과 포스터 사진이 있습니다. 역 구조를 코드로 조립하고 표시물도 그리되, 재질과 하늘은 실측 자료를 활용했습니다. 유나기역에는 Poly Haven의 하늘·바닥·지붕·자갈 소재를 썼습니다.</p>
+    <p><a href="https://www.youtube.com/watch?v=_w4PW9giV_U&amp;t=43s">영상의 제작 후기</a>와 <a href="https://x.com/norio/status/2131707015533871262">norio의 소개 글</a>에서 언급한 한 번의 지시와 약 40분은 제작자의 설명입니다. 작업 기록과 최초 지시문 전체, 후속 수정에 든 시간은 검증하지 못했습니다. 간판 방향과 겹치는 면이 깜빡이는 문제가 언급됩니다.</p>
+    <p><a href="https://github.com/norio/tokyo-platform/blob/7616dbe768b974862e32bafe83554400d68a728b/README.md#L1-L10">분석에 고정한 공개본 7616dbe</a>에는 이미 현대와 100년 뒤의 역이 모두 들어 있습니다. 이 자료는 구현 방법을 보여 주지만 영상의 최초 결과와 동일하다고 볼 근거는 없습니다. <a href="https://www.youtube.com/watch?v=_w4PW9giV_U&amp;t=69s">01:09의 Afterlight</a>와 <a href="https://www.youtube.com/watch?v=_w4PW9giV_U&amp;t=102s">01:42의 C++ 풍경</a>은 별도 사례입니다.</p>
+  </div></div>
+</section>
+<section id="lighting" aria-labelledby="lightTitle"><div class="wrap">
+  <div class="number">03 &nbsp; / &nbsp; 빛의 원리</div>
+  <h2 id="lightTitle">낮은 해가 만든 4 m의 그림자</h2>
+  <div class="sunLab">
+    <div><p>고엔지역 공개 코드의 <a href="https://github.com/norio/tokyo-platform/blob/7616dbe768b974862e32bafe83554400d68a728b/src/daylight.ts#L3-L14">태양 방향 벡터</a>를 각도로 환산하면 고도는 약 14.16°입니다. 평평한 바닥에서 1 m짜리 기둥은 약 3.96 m의 그림자를 만듭니다. 45°에서는 길이가 1 m로 줄어듭니다.</p>
+      <p>실습에서 해를 낮춘 이유입니다. 이 각도에서는 기둥 하나의 그림자도 보행로를 가로질러 지붕과 바닥의 위치 관계를 보여 줍니다.</p>
+      <div class="solarControls"><label for="elevation">태양 고도 <output for="elevation" id="angle">14.16°</output></label><input type="range" id="elevation" min="10" max="72" step=".01" value="14.16" aria-label="태양 고도">
+      <div><button data-angle="14.16" aria-pressed="true">원작 14.16°</button><button data-angle="14.65">실습 14.65°</button><button data-angle="45">45°</button><button data-angle="70">70°</button></div></div>
+    </div>
+    <figure class="diagram">
+      <svg viewBox="0 0 620 255" role="img" aria-label="왼쪽 기둥 끝에서 햇빛이 오른쪽 지면에 닿는 과정을 보여 주는 단면도">
+        <defs><linearGradient id="dusk" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#283c3c"/><stop offset="1" stop-color="#415451"/></linearGradient></defs>
+        <rect width="620" height="255" fill="url(#dusk)"/>
+        <g id="ticks"></g>
+        <path d="M0 187H620" stroke="#c3e6dd" stroke-width="1.4"/>
+        <path d="M115 187V105" stroke="#fff6df" stroke-width="8"/>
+        <path id="ray" d="M115 105L439 187" stroke="#ffb475" stroke-width="2" fill="none" stroke-dasharray="6 4"/>
+        <path id="shadow" d="M115 187H439" stroke="#142323" stroke-width="8"/>
+        <circle id="dot" cx="439" cy="187" r="4.3" fill="#ffb475"/>
+        <circle id="star" cx="36" cy="85" r="13" fill="#ffb475"/>
+        <text x="95" y="151" text-anchor="end">1 m</text>
+        <text id="extent" x="277" y="235" text-anchor="middle">3.96 m</text>
+      </svg>
+      <figcaption><span>수평면을 가정한 기하 모형</span><span>그림자 길이 = 높이 ÷ tan(고도)</span></figcaption>
+    </figure>
+  </div>
+  <h3 class="tableTitle">실시간으로 걸을 수 있게 만든 선택</h3>
+  <div class="tech">
+    <div><b>빛을 미리 저장한다</b><p>정지한 역에 0.5 m 간격으로 86,016개 지점을 두고 지점당 384방향으로 빛을 추적합니다. 하늘과 태양, 발광면, 최대 두 번의 추가 확산 반사를 합쳐 여섯 방향 값을 저장합니다. 실행할 때는 표면의 위치와 방향을 따라 주변 값을 섞습니다.</p><a href="https://github.com/norio/tokyo-platform/blob/7616dbe768b974862e32bafe83554400d68a728b/scripts/bake.ts#L13-L157">사전 계산 코드 <svg><use href="#up"/></svg></a></div>
+    <div><b>금속에 역 자체를 비춘다</b><p>원작은 최대 8,192 × 4,096 크기의 그림자 지도를 만들고 역 안을 여섯 방향으로 한 번 촬영합니다. 금속과 유리는 표면 거칠기에 맞춰 이 환경 반사를 읽습니다. 햇빛을 받는 문 위쪽과 칠해진 몸체가 다르게 보이는 이유입니다.</p><a href="https://github.com/norio/tokyo-platform/blob/7616dbe768b974862e32bafe83554400d68a728b/src/illumination.ts#L54-L102">조명과 환경 반사 <svg><use href="#up"/></svg></a></div>
+    <div><b>멀리 있는 도시의 대비를 낮춘다</b><p>표면의 색과 빛을 넓은 밝기 범위에서 계산합니다. 물체가 맞닿는 자리의 음영, 공기 중 빛의 산란, 밝은 부분의 번짐을 더한 뒤 일반 화면에 맞춥니다. 이때 역명판의 글자와 전선의 윤곽이 남는지 점검합니다.</p><a href="https://github.com/norio/tokyo-platform/blob/7616dbe768b974862e32bafe83554400d68a728b/README.md#L50-L54">원작의 화면 처리 <svg><use href="#up"/></svg></a></div>
+  </div>
+</div></section>
+<section id="practice" class="wrap" aria-labelledby="practiceTitle">
+  <div class="sectionHead"><div><div class="number">04 &nbsp; / &nbsp; 따라 만들기</div><h2 id="practiceTitle">한 구도부터 완성하기</h2></div><p>원작의 공개 자료를 바탕으로 정리한 실습 순서입니다. 최초 제작자의 작업 순서는 확인되지 않았습니다.</p></div>
+  <div class="workshop">
+    <ol>
+      <li><strong>카메라와 네 덩어리</strong><p>눈높이 1.595 m, 세로 화각 59°에서 바닥, 지붕, 기둥, 승강장 문만 놓습니다. 무채색으로 바꿨을 때도 시선이 승강장 끝으로 가는지 확인합니다.</p></li>
+      <li><strong>그림자부터 맞추기</strong><p>오른쪽 앞에서 낮은 빛을 비춥니다. 직사광이 끊기는 자리, 난간 그림자의 방향, 기둥 아래의 밝기를 차례로 맞춥니다. 이 단계에서 간접광을 계산합니다.</p></li>
+      <li><strong>가까운 세 곳에 시간 쓰기</strong><p>시점 2에서 음료 가격과 병의 두께, 3에서 문 위의 반사와 체결부, 7에서 점자 돌기와 바닥 줄눈을 다듬습니다. 먼 건물은 윤곽과 창의 간격부터 잡습니다.</p></li>
+      <li><strong>움직이면서 오류 찾기</strong><p>열차가 지날 때 볕이 같이 움직이는지 보고, 역명판 양면과 바닥 표식을 비스듬히 확인합니다. 겹친 면이 번쩍이면 중복 면을 없애거나 표시판에 실제 두께를 줍니다.</p></li>
+    </ol>
+    <div class="files">
+      <a href="https://github.com/onlywant-ai/yunagi-station/releases/download/v1.0.0/Yunagi-4K.png" class="proof"><img src="img/cycles.jpg" alt="같은 시점의 Blender 4K 렌더 열기" width="1920" height="1080" loading="lazy"><span>Blender 4K 렌더 열기 <svg><use href="#up"/></svg></span></a>
+      <a href="../index.html" class="row"><svg><use href="#diamond"/></svg><b>실시간 3D</b><small>1–7 시점 · B 비교</small><svg><use href="#up"/></svg></a>
+      <a href="https://github.com/onlywant-ai/yunagi-station/releases/download/v1.0.0/Yunagi.blend" class="row" download><svg><use href="#down"/></svg><b>편집용 Blender</b><small>고정 7대 · 산책 1대</small><svg><use href="#up"/></svg></a>
+      <a href="https://github.com/onlywant-ai/yunagi-station/blob/main/MAKING-OF.md" class="row"><svg><use href="#down"/></svg><b>제작 안내서</b><small>설정값 · 코드 · 출처</small><svg><use href="#up"/></svg></a>
+    </div>
+  </div>
+  <details class="method"><summary>Blender에서 열차와 산책 경로를 보는 법</summary>
+    <p>파일은 편집하기 좋은 기본 음영 상태로 열립니다. F12로 현재 카메라의 조명과 재질을 렌더합니다. 열차 앞부분만 보려면 04 · 통과 열차 카메라를 선택하고 3D 뷰에서 Ctrl + 숫자패드 0을 누른 다음 273프레임으로 이동하세요.</p>
+    <p>영상과 같은 경로는 08 · 산책 30초 카메라에 들어 있습니다. 같은 방법으로 활성화하고 1~900프레임을 재생하세요. 30 fps 기준으로 위치·회전·렌즈를 편집할 수 있습니다. 포함된 MP4는 웹판에서 60 fps로 출력했습니다.</p>
+  </details>
+  <p class="closing">유나기역은 84 m 길이의 가상 승강장입니다. 웹판은 고정된 간접광과 차체에 따른 햇빛 차단을 조합했고, Blender판은 같은 형상을 Cycles로 렌더링합니다. 원작의 100년 후 장면은 실습 범위에서 뺐습니다.</p>
+</section>
+</main>
+<footer><div class="wrap"><span>夕凪 &nbsp; / &nbsp; YŪNAGI &nbsp; 17:45</span>
+  <div><a href="https://norio.github.io/tokyo-platform/">norio 원작 체험</a><a href="https://github.com/norio/tokyo-platform/blob/7616dbe768b974862e32bafe83554400d68a728b/README.md#L91-L108">원작 참고 자료</a><a href="https://polyhaven.com/license">Poly Haven · CC0</a><a href="#top">맨 위로 ↑</a></div>
+</div></footer>
+</body>
+</html>

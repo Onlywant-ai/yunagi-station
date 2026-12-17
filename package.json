@@ -1,0 +1,22 @@
+{
+  "name": "yunagi-platform-study",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Yūnagi Station at 17:45 — a walkable Three.js lighting study and Blender scene",
+  "repository": {"type":"git","url":"git+https://github.com/onlywant-ai/yunagi-station.git"},
+  "homepage": "https://onlywant-ai.github.io/yunagi-station/",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "bake": "node tools/bake.mjs",
+    "test": "node tools/check.mjs && node tools/check-study.mjs",
+    "profile": "node tools/profile.mjs",
+    "media": "node tools/check-media.mjs && node tools/shorts.mjs --check",
+    "capture": "node tools/capture.mjs",
+    "blender": "node tools/blender.mjs",
+    "film": "node tools/film.mjs",
+    "shorts": "node tools/shorts.mjs"
+  },
+  "dependencies": { "three": "0.187.0" },
+  "devDependencies": { "esbuild": "0.28.2", "playwright-core": "1.66.0" }
+}

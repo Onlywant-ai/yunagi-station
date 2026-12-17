@@ -1,0 +1,594 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "meta": {
+    "pieces": 47791,
+    "faces": 1082900,
+    "draws": 186,
+    "shadowMap": [
+      8192,
+      4096
+    ],
+    "baked": true
+  },
+  "sunDegrees": 14.65059264224283,
+  "method": "8-bit RGB before JPEG. Origin top left. box=[left, top, right exclusive, bottom exclusive] in pixels. Y'=.2126R+.7152G+.0722B. spread=P90-P10 on rounded Y'. changedPercent is share with mean absolute RGB difference >=10. All time=0 unless specified. This measures screen response, not image quality.",
+  "frames": {
+    "hero": {
+      "view": 1,
+      "pose": {
+        "name": "역명판",
+        "x": 2.36,
+        "y": 1.595,
+        "z": 13.72,
+        "yaw": -0.037,
+        "pitch": -0.024,
+        "fov": 59
+      },
+      "seconds": 0,
+      "mode": "final"
+    },
+    "shade": {
+      "view": 1,
+      "pose": {
+        "name": "역명판",
+        "x": 2.36,
+        "y": 1.595,
+        "z": 13.72,
+        "yaw": -0.037,
+        "pitch": -0.024,
+        "fov": 59
+      },
+      "seconds": 0,
+      "mode": "shade"
+    },
+    "gi": {
+      "view": 1,
+      "pose": {
+        "name": "역명판",
+        "x": 2.36,
+        "y": 1.595,
+        "z": 13.72,
+        "yaw": -0.037,
+        "pitch": -0.024,
+        "fov": 59
+      },
+      "seconds": 0,
+      "mode": "gi"
+    },
+    "lens": {
+      "view": 1,
+      "pose": {
+        "name": "역명판",
+        "x": 2.36,
+        "y": 1.595,
+        "z": 13.72,
+        "yaw": -0.037,
+        "pitch": -0.024,
+        "fov": 59
+      },
+      "seconds": 0,
+      "mode": "lens"
+    },
+    "clay": {
+      "view": 1,
+      "pose": {
+        "name": "역명판",
+        "x": 2.36,
+        "y": 1.595,
+        "z": 13.72,
+        "yaw": -0.037,
+        "pitch": -0.024,
+        "fov": 59
+      },
+      "seconds": 0,
+      "mode": "clay"
+    },
+    "vending": {
+      "view": 2,
+      "pose": {
+        "name": "자판기",
+        "x": 1.85,
+        "y": 1.35,
+        "z": 7.93,
+        "yaw": 0.806,
+        "pitch": -0.108,
+        "fov": 58
+      },
+      "seconds": 0,
+      "mode": "final"
+    },
+    "props": {
+      "view": 2,
+      "pose": {
+        "name": "자판기",
+        "x": 1.85,
+        "y": 1.35,
+        "z": 7.93,
+        "yaw": 0.806,
+        "pitch": -0.108,
+        "fov": 58
+      },
+      "seconds": 0,
+      "mode": "props"
+    },
+    "paving": {
+      "view": 7,
+      "pose": {
+        "name": "점자블록",
+        "x": 2.91,
+        "y": 0.38,
+        "z": 5.28,
+        "yaw": -0.137,
+        "pitch": -0.166,
+        "fov": 53
+      },
+      "seconds": 0,
+      "mode": "final"
+    },
+    "surface": {
+      "view": 7,
+      "pose": {
+        "name": "점자블록",
+        "x": 2.91,
+        "y": 0.38,
+        "z": 5.28,
+        "yaw": -0.137,
+        "pitch": -0.166,
+        "fov": 53
+      },
+      "seconds": 0,
+      "mode": "surface"
+    },
+    "train": {
+      "view": 4,
+      "pose": {
+        "name": "통과 열차",
+        "x": 1.44,
+        "y": 1.438,
+        "z": 3.83,
+        "yaw": -0.575,
+        "pitch": 0.012,
+        "fov": 57
+      },
+      "seconds": 9.047,
+      "mode": "final"
+    },
+    "passing": {
+      "view": 7,
+      "pose": {
+        "name": "점자블록",
+        "x": 2.91,
+        "y": 0.38,
+        "z": 5.28,
+        "yaw": -0.137,
+        "pitch": -0.166,
+        "fov": 53
+      },
+      "seconds": 14,
+      "mode": "final"
+    },
+    "exit": {
+      "view": 5,
+      "pose": {
+        "name": "출구",
+        "x": 2.01,
+        "y": 1.595,
+        "z": -9.38,
+        "yaw": 0.273,
+        "pitch": -0.039,
+        "fov": 56
+      },
+      "seconds": 0,
+      "mode": "final"
+    },
+    "gate": {
+      "view": 3,
+      "pose": {
+        "name": "승차 위치",
+        "x": 1.83,
+        "y": 1.42,
+        "z": 1.32,
+        "yaw": -0.42,
+        "pitch": -0.125,
+        "fov": 57
+      },
+      "seconds": 0,
+      "mode": "final"
+    },
+    "opposite": {
+      "view": 6,
+      "pose": {
+        "name": "맞은편",
+        "x": -1.03,
+        "y": 1.54,
+        "z": 10.74,
+        "yaw": 1.12,
+        "pitch": 0.004,
+        "fov": 54
+      },
+      "seconds": 0,
+      "mode": "final"
+    },
+    "wideProps": {
+      "view": 1,
+      "pose": {
+        "name": "역명판",
+        "x": 2.36,
+        "y": 1.595,
+        "z": 13.72,
+        "yaw": -0.037,
+        "pitch": -0.024,
+        "fov": 59
+      },
+      "seconds": 0,
+      "mode": "props"
+    },
+    "repeated": {
+      "view": 1,
+      "pose": {
+        "name": "역명판",
+        "x": 2.36,
+        "y": 1.595,
+        "z": 13.72,
+        "yaw": -0.037,
+        "pitch": -0.024,
+        "fov": 59
+      },
+      "seconds": 0,
+      "mode": "final"
+    }
+  },
+  "tests": {
+    "shadeFloor": {
+      "prior": "shade",
+      "after": "hero",
+      "box": [
+        455,
+        832,
+        879,
+        1058
+      ],
+      "pixels": 95824,
+      "before": {
+        "meanY": 134.07,
+        "meanRGB": [
+          156.22,
+          130.48,
+          104.39
+        ],
+        "p10": 125,
+        "p90": 143,
+        "spread": 18
+      },
+      "final": {
+        "meanY": 96.58,
+        "meanRGB": [
+          107.54,
+          94.7,
+          83.04
+        ],
+        "p10": 71,
+        "p90": 135,
+        "spread": 64
+      },
+      "rgbMAE": 35.27,
+      "changedPercent": 62.99
+    },
+    "giCeiling": {
+      "prior": "gi",
+      "after": "hero",
+      "box": [
+        541,
+        10,
+        925,
+        125
+      ],
+      "pixels": 44160,
+      "before": {
+        "meanY": 81.85,
+        "meanRGB": [
+          79.99,
+          82.59,
+          80.1
+        ],
+        "p10": 74,
+        "p90": 89,
+        "spread": 15
+      },
+      "final": {
+        "meanY": 69.7,
+        "meanRGB": [
+          71.75,
+          69.64,
+          64.2
+        ],
+        "p10": 62,
+        "p90": 74,
+        "spread": 12
+      },
+      "rgbMAE": 12.42,
+      "changedPercent": 81.26
+    },
+    "giPier": {
+      "prior": "gi",
+      "after": "hero",
+      "box": [
+        219,
+        581,
+        292,
+        731
+      ],
+      "pixels": 10950,
+      "before": {
+        "meanY": 142.81,
+        "meanRGB": [
+          144.71,
+          143.36,
+          131.77
+        ],
+        "p10": 100,
+        "p90": 152,
+        "spread": 52
+      },
+      "final": {
+        "meanY": 95.82,
+        "meanRGB": [
+          103.63,
+          95.02,
+          80.73
+        ],
+        "p10": 74,
+        "p90": 112,
+        "spread": 38
+      },
+      "rgbMAE": 46.82,
+      "changedPercent": 100
+    },
+    "surfaceFloor": {
+      "prior": "surface",
+      "after": "paving",
+      "box": [
+        154,
+        686,
+        735,
+        908
+      ],
+      "pixels": 128982,
+      "before": {
+        "meanY": 83.79,
+        "meanRGB": [
+          93.39,
+          81.75,
+          75.83
+        ],
+        "p10": 72,
+        "p90": 113,
+        "spread": 41
+      },
+      "final": {
+        "meanY": 81.68,
+        "meanRGB": [
+          91.03,
+          79.69,
+          73.83
+        ],
+        "p10": 68,
+        "p90": 110,
+        "spread": 42
+      },
+      "rgbMAE": 3.72,
+      "changedPercent": 9.6
+    },
+    "propsShelf": {
+      "prior": "props",
+      "after": "vending",
+      "box": [
+        864,
+        248,
+        1392,
+        615
+      ],
+      "pixels": 193776,
+      "before": {
+        "meanY": 166.49,
+        "meanRGB": [
+          177.84,
+          165.1,
+          146.86
+        ],
+        "p10": 131,
+        "p90": 183,
+        "spread": 52
+      },
+      "final": {
+        "meanY": 180.37,
+        "meanRGB": [
+          186.09,
+          180.61,
+          161.04
+        ],
+        "p10": 128,
+        "p90": 232,
+        "spread": 104
+      },
+      "rgbMAE": 32.55,
+      "changedPercent": 79.59
+    },
+    "propsWide": {
+      "prior": "wideProps",
+      "after": "hero",
+      "box": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "pixels": 2073600,
+      "before": {
+        "meanY": 145.01,
+        "meanRGB": [
+          154.48,
+          143.85,
+          128.68
+        ],
+        "p10": 72,
+        "p90": 230,
+        "spread": 158
+      },
+      "final": {
+        "meanY": 131.3,
+        "meanRGB": [
+          140.81,
+          130.18,
+          114.44
+        ],
+        "p10": 69,
+        "p90": 225,
+        "spread": 156
+      },
+      "rgbMAE": 17.34,
+      "changedPercent": 20.9
+    },
+    "propsClose": {
+      "prior": "props",
+      "after": "vending",
+      "box": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "pixels": 2073600,
+      "before": {
+        "meanY": 129.56,
+        "meanRGB": [
+          138.5,
+          128.44,
+          114.23
+        ],
+        "p10": 63,
+        "p90": 213,
+        "spread": 150
+      },
+      "final": {
+        "meanY": 124.7,
+        "meanRGB": [
+          132.61,
+          123.8,
+          110.28
+        ],
+        "p10": 61,
+        "p90": 209,
+        "spread": 148
+      },
+      "rgbMAE": 14.73,
+      "changedPercent": 24.48
+    },
+    "lensCity": {
+      "prior": "lens",
+      "after": "hero",
+      "box": [
+        1148,
+        292,
+        1373,
+        426
+      ],
+      "pixels": 30150,
+      "before": {
+        "meanY": 152.15,
+        "meanRGB": [
+          151.48,
+          152.08,
+          154.89
+        ],
+        "p10": 112,
+        "p90": 226,
+        "spread": 114
+      },
+      "final": {
+        "meanY": 215.21,
+        "meanRGB": [
+          225.26,
+          213.93,
+          198.32
+        ],
+        "p10": 210,
+        "p90": 231,
+        "spread": 21
+      },
+      "rgbMAE": 59.69,
+      "changedPercent": 64.31
+    },
+    "trainSun": {
+      "prior": "passing",
+      "after": "paving",
+      "box": [
+        71,
+        476,
+        804,
+        630
+      ],
+      "pixels": 112882,
+      "before": {
+        "meanY": 75.65,
+        "meanRGB": [
+          80.53,
+          74.63,
+          71.36
+        ],
+        "p10": 71,
+        "p90": 81,
+        "spread": 10
+      },
+      "final": {
+        "meanY": 92.91,
+        "meanRGB": [
+          102.73,
+          91.16,
+          81.35
+        ],
+        "p10": 72,
+        "p90": 141,
+        "spread": 69
+      },
+      "rgbMAE": 16.41,
+      "changedPercent": 31.57
+    },
+    "repeatability": {
+      "prior": "repeated",
+      "after": "hero",
+      "box": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "pixels": 2073600,
+      "before": {
+        "meanY": 131.3,
+        "meanRGB": [
+          140.81,
+          130.18,
+          114.44
+        ],
+        "p10": 69,
+        "p90": 225,
+        "spread": 156
+      },
+      "final": {
+        "meanY": 131.3,
+        "meanRGB": [
+          140.81,
+          130.18,
+          114.44
+        ],
+        "p10": 69,
+        "p90": 225,
+        "spread": 156
+      },
+      "rgbMAE": 0,
+      "changedPercent": 0
+    }
+  }
+}

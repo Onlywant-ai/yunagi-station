@@ -1,0 +1,114 @@
+{
+  "method": "WebGL 2. Mean milliseconds per frame for each batch. Each sample renders frames in succession with one synchronous 1-pixel readback at the end. No UI, audio, input, frame cap, encoding or display sync. Not a direct FPS reading.",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "samples": 4,
+  "shadowMap": [
+    8192,
+    4096
+  ],
+  "geometry": {
+    "pieces": 47791,
+    "faces": 1082900,
+    "draws": 186
+  },
+  "frameCount": 48,
+  "repeats": 3,
+  "batches": [
+    {
+      "seconds": [
+        0,
+        5.3
+      ],
+      "meanMs": [
+        0.871,
+        0.787,
+        0.808
+      ],
+      "medianMs": 0.808
+    },
+    {
+      "seconds": [
+        5.3,
+        8.1
+      ],
+      "meanMs": [
+        0.788,
+        0.783,
+        0.779
+      ],
+      "medianMs": 0.783
+    },
+    {
+      "seconds": [
+        8.1,
+        12.1
+      ],
+      "meanMs": [
+        0.744,
+        0.752,
+        0.74
+      ],
+      "medianMs": 0.744
+    },
+    {
+      "seconds": [
+        12.1,
+        15.4
+      ],
+      "meanMs": [
+        0.771,
+        0.75,
+        0.771
+      ],
+      "medianMs": 0.771
+    },
+    {
+      "seconds": [
+        15.4,
+        19.6
+      ],
+      "meanMs": [
+        0.74,
+        0.756,
+        0.8
+      ],
+      "medianMs": 0.756
+    },
+    {
+      "seconds": [
+        19.6,
+        24.2
+      ],
+      "meanMs": [
+        0.792,
+        0.763,
+        0.771
+      ],
+      "medianMs": 0.771
+    },
+    {
+      "seconds": [
+        24.2,
+        30
+      ],
+      "meanMs": [
+        0.754,
+        0.802,
+        0.85
+      ],
+      "medianMs": 0.802
+    }
+  ],
+  "playback": {
+    "method": "Normal UI, auto walk in headless Chrome at 1920x1080, sound off. Frame intervals from the animation clock when the renderer counter advanced. Display and GPU dependent.",
+    "seconds": 30.01,
+    "frames": 2160,
+    "meanFPS": 71.99,
+    "medianIntervalMs": 13.9,
+    "p95IntervalMs": 14
+  },
+  "engine": "Chrome 159.0.8154.107"
+}
